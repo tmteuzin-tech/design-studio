@@ -108,11 +108,14 @@ button {
   <br>
   <button onclick="baixarArte()">Baixar imagem</button>
 </div>
-
+<br><br>
+<label for="tamanho">Tamanho do texto:</label>
+<input type="range" id="tamanho" min="16" max="100" value="32">
 <script>
 const foto = document.getElementById("foto");
 const frase = document.getElementById("frase");
 const cor = document.getElementById("cor");
+const tamanho = document.getElementById("tamanho");
 const imagem = document.getElementById("imagem");
 const texto = document.getElementById("texto");
 
@@ -131,7 +134,9 @@ frase.oninput = function() {
 cor.oninput = function() {
   texto.style.color = cor.value;
 };
-
+tamanho.oninput = function() {
+  texto.style.fontSize = tamanho.value + "px";
+};
 function baixarArte() {
   const quadro = document.getElementById("arte");
 
