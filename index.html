@@ -101,16 +101,6 @@ button {
   <br><br>
   <input type="color" id="cor" value="#000000">
   <br><br>
-  <div id="arte">
-    <img id="imagem" hidden>
-    <h2 id="texto">Sua arte aparecerá aqui!</h2>
-  </div>
-  <br>
-  <button onclick="baixarArte()">Baixar imagem</button>
-</div>
-<br><br>
-<label for="tamanho">Tamanho do texto:</label>
-<input type="range" id="tamanho" min="16" max="100" value="32">
   <br><br>
 <label for="fonte">Escolha a fonte:</label>
 <select id="fonte">
@@ -120,6 +110,13 @@ button {
   <option value="Verdana">Verdana</option>
   <option value="Courier New">Courier New</option>
 </select>
+  <div id="arte">
+    <img id="imagem" hidden>
+    <h2 id="texto">Sua arte aparecerá aqui!</h2>
+  </div>
+  <br>
+  <button onclick="baixarArte()">Baixar imagem</button>
+</div>
   <br><br>
 <label for="fonte">Escolha a fonte:</label>
 <select id="fonte">
