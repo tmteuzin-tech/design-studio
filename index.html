@@ -66,6 +66,75 @@ button {
 <h3>Inteligência artificial</h3>
 <button>Criar</button>
 </div>
+<style>
+#editor {
+  background: #24113d;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 15px 0;
+  color: white;
+}
+#arte {
+  background: white;
+  color: black;
+  min-height: 250px;
+  padding: 20px;
+  margin-top: 15px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+#arte img {
+  max-width: 100%;
+  max-height: 180px;
+}
+</style>
 
+<div id="editor">
+  <h2>🎨 Criar minha arte</h2>
+  <input type="file" id="foto" accept="image/*">
+  <br><br>
+  <input type="text" id="frase" placeholder="Digite seu texto">
+  <br><br>
+  <input type="color" id="cor" value="#000000">
+  <br><br>
+  <div id="arte">
+    <img id="imagem" hidden>
+    <h2 id="texto">Sua arte aparecerá aqui!</h2>
+  </div>
+  <br>
+  <button onclick="baixarArte()">Baixar imagem</button>
+</div>
+
+<script>
+const foto = document.getElementById("foto");
+const frase = document.getElementById("frase");
+const cor = document.getElementById("cor");
+const imagem = document.getElementById("imagem");
+const texto = document.getElementById("texto");
+
+foto.onchange = function() {
+  const arquivo = foto.files[0];
+  if (arquivo) {
+    imagem.src = URL.createObjectURL(arquivo);
+    imagem.hidden = false;
+  }
+};
+
+frase.oninput = function() {
+  texto.textContent = frase.value || "Sua arte aparecerá aqui!";
+};
+
+cor.oninput = function() {
+  texto.style.color = cor.value;
+};
+
+function baixarArte() {
+  alert("O recurso de baixar a arte será adicionado na próxima etapa!");
+}
+</script>
 </body>
 </html>
