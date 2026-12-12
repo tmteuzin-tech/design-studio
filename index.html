@@ -320,17 +320,17 @@ let toqueY = 0;
   let x = 0;
   let y = 0;
 
-  elemento.addEventListener("pointerdown", function(e) {
     elemento.addEventListener("pointerdown", function(e) {
-    movendo = true;
-    e.preventDefault();
-    arrastou = false;
-toqueX = e.clientX;
-toqueY = e.clientY;
-    inicioX = e.clientX - x;
-    inicioY = e.clientY - y;
-    elemento.setPointerCapture(e.pointerId);
-  });
+  textoSelecionado = elemento;
+  movendo = true;
+  e.preventDefault();
+  arrastou = false;
+  toqueX = e.clientX;
+  toqueY = e.clientY;
+  inicioX = e.clientX - x;
+  inicioY = e.clientY - y;
+  elemento.setPointerCapture(e.pointerId);
+});
 
   elemento.addEventListener("pointermove", function(e) {
     if (!movendo) return;
