@@ -292,6 +292,35 @@ function baixarArte() {
   let elemento = document.createElement("h2");
   elemento.textContent = novo;
   elemento.style.position = "relative";
+    elemento.style.cursor = "move";
+elemento.style.touchAction = "none";
+elemento.style.userSelect = "none";
+
+let movendo = false;
+let inicioX = 0;
+let inicioY = 0;
+let x = 0;
+let y = 0;
+
+elemento.addEventListener("pointerdown", function(e) {
+  movendo = true;
+  inicioX = e.clientX - x;
+  inicioY = e.clientY - y;
+  elemento.setPointerCapture(e.pointerId);
+});
+
+elemento.addEventListener("pointermove", function(e) {
+  if (!movendo) return;
+
+  x = e.clientX - inicioX;
+  y = e.clientY - inicioY;
+
+  elemento.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+elemento.addEventListener("pointerup", function() {
+  movendo = false;
+});
   elemento.style.zIndex = "2";
   elemento.style.color = cor.value;
 
