@@ -121,6 +121,10 @@ width: 100%;
   <br><br>
 <button onclick="adicionarTexto()">
   + Adicionar outro texto
+  <br><br>
+<button onclick="duplicarTexto()">
+  Duplicar texto
+</button>
 </button>
   <br><br>
   <input type="color" id="cor" value="#000000">
@@ -333,6 +337,26 @@ elemento.ondblclick = function() {
   elemento.addEventListener("pointercancel", function() {
     movendo = false;
   });
+
+  document.getElementById("arte").appendChild(elemento);
+  }
+  function duplicarTexto() {
+  let novo = prompt("Qual texto deseja duplicar?");
+
+  if (!novo) return;
+
+  let elemento = document.createElement("h2");
+  elemento.textContent = novo;
+  elemento.style.position = "relative";
+  elemento.style.cursor = "move";
+  elemento.style.touchAction = "none";
+  elemento.style.userSelect = "none";
+  elemento.style.zIndex = "10";
+  elemento.style.color = cor.value;
+
+  elemento.ondblclick = function() {
+    elemento.remove();
+  };
 
   document.getElementById("arte").appendChild(elemento);
   }
