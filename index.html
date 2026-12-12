@@ -301,6 +301,11 @@ function baixarArte() {
   elemento.textContent = novo;
 elemento.style.cursor = "pointer";
 elemento.title = "Toque duas vezes para apagar";
+    elemento.onclick = function() {
+  tamanho += 2;
+  elemento.style.fontSize = tamanho + "px";
+};
+
 elemento.ondblclick = function() {
   elemento.remove();
 };
