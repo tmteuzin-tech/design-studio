@@ -301,14 +301,7 @@ function baixarArte() {
   elemento.textContent = novo;
 elemento.style.cursor = "pointer";
 elemento.title = "Toque duas vezes para apagar";
-    elemento.onclick = function() {
-  tamanho += 2;
-  elemento.style.fontSize = tamanho + "px";
-};
-
-elemento.ondblclick = function() {
-  elemento.remove();
-};
+    
   elemento.style.position = "relative";
   elemento.style.cursor = "move";
   elemento.style.touchAction = "none";
@@ -317,6 +310,9 @@ elemento.ondblclick = function() {
   elemento.style.color = cor.value;
 
   let movendo = false;
+    let arrastou = false;
+    let toqueX = 0;
+let toqueY = 0;
   let inicioX = 0;
   let inicioY = 0;
   let x = 0;
@@ -325,6 +321,9 @@ elemento.ondblclick = function() {
   elemento.addEventListener("pointerdown", function(e) {
     movendo = true;
     e.preventDefault();
+    arrastou = false;
+toqueX = e.clientX;
+toqueY = e.clientY;
     inicioX = e.clientX - x;
     inicioY = e.clientY - y;
     elemento.setPointerCapture(e.pointerId);
@@ -332,18 +331,26 @@ elemento.ondblclick = function() {
 
   elemento.addEventListener("pointermove", function(e) {
     if (!movendo) return;
-
+if (
+  Math.abs(e.clientX - toqueX) > 5 ||
+  Math.abs(e.clientY - toqueY) > 5
+) {
+  arrastou = true;
+}
     x = e.clientX - inicioX;
     y = e.clientY - inicioY;
 
     elemento.style.transform =
       `translate(${x}px, ${y}px)`;
   });
+elemento.addEventListener("pointerup", function() {
+  movendo = false;
 
-  elemento.addEventListener("pointerup", function() {
-    movendo = false;
-  });
-
+  if (!arrastou) {
+    tamanho += 2;
+    elemento.style.fontSize = tamanho + "px";
+  }
+});
   elemento.addEventListener("pointercancel", function() {
     movendo = false;
   });
@@ -360,10 +367,6 @@ elemento.ondblclick = function() {
     elemento.style.fontSize = "24px";
     let tamanho = 24;
 elemento.style.fontWeight = "bold";
-    elemento.onclick = function() {
-  tamanho += 2;
-  elemento.style.fontSize = tamanho + "px";
-};
     elemento.oncontextmenu = function(e) {
   e.preventDefault();
   tamanho -= 2;
