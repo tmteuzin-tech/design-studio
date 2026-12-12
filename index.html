@@ -122,6 +122,10 @@ width: 100%;
 <button onclick="adicionarTexto()">
   + Adicionar outro texto
   <br><br>
+<label>Tamanho do texto extra:</label>
+<input type="range" min="10" max="80" value="24"
+oninput="document.querySelectorAll('#arte h2').forEach(t => t.style.fontSize = this.value + 'px')">
+  <br><br>
 <button onclick="duplicarTexto()">
   Duplicar texto
 </button>
