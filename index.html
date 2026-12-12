@@ -390,10 +390,10 @@ elemento.style.fontWeight = "bold";
   elemento.style.touchAction = "none";
   elemento.style.userSelect = "none";
   elemento.style.zIndex = "10";
+    elemento.addEventListener("pointerdown", function(e) {
+  textoSelecionado = elemento;
   elemento.style.color = cor.value;
     elemento.style.cursor = "pointer";
-elemento.addEventListener("pointerdown", function(e) {
-  textoSelecionado = elemento;
 });
   elemento.ondblclick = function() {
     elemento.remove();
