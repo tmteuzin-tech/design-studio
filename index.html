@@ -124,7 +124,7 @@ width: 100%;
   <br><br>
 <label>Tamanho do texto extra:</label>
 <input type="range" min="10" max="80" value="24"
-oninput="document.querySelectorAll('#arte h2').forEach(t => t.style.fontSize = this.value + 'px')">
+oninput="if (textoSelecionado) textoSelecionado.style.fontSize = this.value + 'px'">
   <br><br>
 <button onclick="duplicarTexto()">
   Duplicar texto
@@ -292,6 +292,7 @@ function baixarArte() {
     finalizar(null);
   }
 }
+  let textoSelecionado = null;
   function adicionarTexto() {
   let novo = prompt("Digite o novo texto:");
 
@@ -320,6 +321,7 @@ let toqueY = 0;
   let y = 0;
 
   elemento.addEventListener("pointerdown", function(e) {
+    elemento.addEventListener("pointerdown", function(e) {
     movendo = true;
     e.preventDefault();
     arrastou = false;
