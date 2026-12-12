@@ -229,8 +229,10 @@ frase.oninput = function() {
   texto.textContent = frase.value || "Sua arte aparecerá aqui!";
 };
 
-cor.oninput = function() {
-  texto.style.color = cor.value;
+  cor.oninput = function() {
+  if (textoSelecionado) {
+    textoSelecionado.style.color = cor.value;
+  }
 };
 tamanho.oninput = function() {
   texto.style.fontSize = tamanho.value + "px";
