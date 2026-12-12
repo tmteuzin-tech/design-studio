@@ -180,6 +180,9 @@ const tamanho = document.getElementById("tamanho");
 const fonte = document.getElementById("fonte");
 const imagem = document.getElementById("imagem");
 const texto = document.getElementById("texto");
+  texto.addEventListener("pointerdown", function() {
+  textoSelecionado = texto;
+});
 let arrastando = false;
 let inicioX = 0;
 let inicioY = 0;
