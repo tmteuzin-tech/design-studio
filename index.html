@@ -348,7 +348,20 @@ elemento.ondblclick = function() {
   let elemento = document.createElement("h2");
   elemento.textContent = novo;
     elemento.style.fontSize = "24px";
+    let tamanho = 24;
 elemento.style.fontWeight = "bold";
+    elemento.onclick = function() {
+  tamanho += 2;
+  elemento.style.fontSize = tamanho + "px";
+};
+    elemento.oncontextmenu = function(e) {
+  e.preventDefault();
+  tamanho -= 2;
+
+  if (tamanho < 10) tamanho = 10;
+
+  elemento.style.fontSize = tamanho + "px";
+};
   elemento.style.position = "relative";
   elemento.style.cursor = "move";
   elemento.style.touchAction = "none";
