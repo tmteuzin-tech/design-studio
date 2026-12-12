@@ -284,6 +284,19 @@ function baixarArte() {
     finalizar(null);
   }
 }
+  function adicionarTexto() {
+  let novo = prompt("Digite o novo texto:");
+
+  if (!novo) return;
+
+  let elemento = document.createElement("h2");
+  elemento.textContent = novo;
+  elemento.style.position = "relative";
+  elemento.style.zIndex = "2";
+  elemento.style.color = cor.value;
+
+  document.getElementById("arte").appendChild(elemento);
+  }
 </script>
 </body>
 </html>
