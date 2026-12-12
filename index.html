@@ -194,8 +194,8 @@ texto.addEventListener("pointermove", function(e) {
   posicaoX = e.clientX - inicioX;
   posicaoY = e.clientY - inicioY;
 
-  texto.style.transform =
-    `translate(${posicaoX}px, ${posicaoY}px)`;
+texto.style.transform =
+  `translate(${posicaoX}px, ${posicaoY}px) rotate(${rotacao}deg)`;
 });
 
 texto.addEventListener("pointerup", function() {
