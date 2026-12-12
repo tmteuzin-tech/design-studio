@@ -324,6 +324,7 @@ elemento.ondblclick = function() {
 
   elemento.addEventListener("pointerdown", function(e) {
     movendo = true;
+    e.preventDefault();
     inicioX = e.clientX - x;
     inicioY = e.clientY - y;
     elemento.setPointerCapture(e.pointerId);
