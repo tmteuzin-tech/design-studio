@@ -174,7 +174,13 @@ let inicioY = 0;
 let posicaoX = 0;
 let posicaoY = 0;
 let rotacao = 0;
+const controleRotacao = document.getElementById("rotacao");
 
+controleRotacao.oninput = function() {
+  rotacao = controleRotacao.value;
+  texto.style.transform =
+    `translate(${posicaoX}px, ${posicaoY}px) rotate(${rotacao}deg)`;
+};
 texto.addEventListener("pointerdown", function(e) {
   arrastando = true;
   inicioX = e.clientX - posicaoX;
