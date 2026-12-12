@@ -293,6 +293,13 @@ function baixarArte() {
   }
 }
   let textoSelecionado = null;
+  const seletorCor = document.getElementById("cor");
+
+seletorCor.addEventListener("input", function() {
+  if (textoSelecionado) {
+    textoSelecionado.style.color = seletorCor.value;
+  }
+});
   function adicionarTexto() {
   let novo = prompt("Digite o novo texto:");
 
